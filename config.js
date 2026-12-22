@@ -17,8 +17,8 @@ window.CONFIG = {
   dates: '19 сентября 1955 — 10 августа 2021',
 
   // Подвал
-  githubUrl: 'https://github.com/',
-  author: 'Автор',
-  authorUrl: '',
+  githubUrl: 'https://github.com/0MazaHacka0/InMemoryOfKolodko',
+  author: 'Абакумов Дмитрий',
+  authorUrl: 'https://abakumov.life/',
   year: 2026,
 };
