@@ -2,7 +2,9 @@
   var cfg = window.CONFIG || {};
   var quotes = (window.QUOTES || []).slice();
   var photos = window.PHOTOS || [];
-  var interval = Math.max(1, Number(cfg.intervalSeconds) || 15) * 1000;
+  var seconds = function (v, def) { return Math.max(1, Number(v) || def) * 1000; };
+  var quoteInterval = seconds(cfg.quoteIntervalSeconds, 15);
+  var photoInterval = seconds(cfg.photoIntervalSeconds, 60);
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -71,20 +73,43 @@
     els.forEach(function (el, k) { el.classList.toggle('active', k === idx); });
   }
 
-  function step() {
+  function nextQuote() {
     if (quoteEls.length) { qi = (qi + 1) % quoteEls.length; show(quoteEls, qi); }
+  }
+
+  function nextPhoto() {
     if (photoEls.length) { pi = (pi + 1) % photoEls.length; show(photoEls, pi); }
   }
 
   show(quoteEls, 0);
   show(photoEls, 0);
 
-  var timer = setInterval(step, interval);
+  // Отдельные таймеры для цитат и фото
+  var quoteTimer = setInterval(nextQuote, quoteInterval);
+  setInterval(nextPhoto, photoInterval);
 
-  // Кнопка — следующая цитата и фото сразу, таймер начинается заново
+  // Окно «Все цитаты» — список строится при первом открытии, в исходном порядке
+  var dialog = $('all-quotes');
+  var list = $('all-quotes-list');
+  $('all-quotes-open').addEventListener('click', function () {
+    if (!list.children.length) {
+      (window.QUOTES || []).forEach(function (q) {
+        var li = document.createElement('li');
+        li.textContent = q;
+        list.appendChild(li);
+      });
+      $('all-quotes-title').textContent = 'Все цитаты (' + list.children.length + ')';
+    }
+    dialog.showModal();
+  });
+  $('all-quotes-close').addEventListener('click', function () { dialog.close(); });
+  // Клик по затемнённому фону вокруг окна закрывает его
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+
+  // Кнопка — только следующая цитата, её таймер начинается заново; фото идут своим ходом
   $('next').addEventListener('click', function () {
-    clearInterval(timer);
-    step();
-    timer = setInterval(step, interval);
+    clearInterval(quoteTimer);
+    nextQuote();
+    quoteTimer = setInterval(nextQuote, quoteInterval);
   });
 })();

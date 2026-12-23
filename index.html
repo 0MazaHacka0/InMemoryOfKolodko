@@ -48,11 +48,20 @@
               </svg>
               <span>GitHub</span>
             </a>
+            <button class="footer-button" id="all-quotes-open" type="button">Все цитаты</button>
             <div class="copyright" id="copyright"></div>
           </div>
         </div>
       </footer>
     </main>
+
+    <dialog class="quotes-dialog" id="all-quotes">
+      <header class="quotes-dialog-header">
+        <h2 id="all-quotes-title">Все цитаты</h2>
+        <button class="quotes-dialog-close" id="all-quotes-close" type="button" aria-label="Закрыть">✕</button>
+      </header>
+      <ol class="quotes-list" id="all-quotes-list"></ol>
+    </dialog>
 
     <script src="./config.js"></script>
     <script src="./quotes.js"></script>

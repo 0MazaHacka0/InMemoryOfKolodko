@@ -237,6 +237,99 @@ footer {
   opacity: 1;
 }
 
+.footer-button {
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.footer-button:hover,
+.footer-button:focus-visible {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+
+/* ---------- Окно «Все цитаты» ---------- */
+
+.quotes-dialog {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  color: var(--text-color);
+  background: #1c1c1c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.quotes-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.quotes-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.quotes-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quotes-dialog-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.quotes-dialog-close {
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  padding: 6px 8px;
+  color: var(--muted-color);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quotes-dialog-close:hover,
+.quotes-dialog-close:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.quotes-list {
+  margin: 0;
+  padding: 12px 20px 20px 56px;
+  overflow-y: auto;
+  line-height: 1.5;
+}
+
+.quotes-list li {
+  padding: 6px 0;
+  white-space: pre-line;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.quotes-list li::marker {
+  color: var(--muted-color);
+  font-size: 0.85em;
+}
+
 .copyright {
   flex: 1 1 auto;
   text-align: right;

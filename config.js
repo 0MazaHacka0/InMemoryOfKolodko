@@ -1,7 +1,10 @@
 // Все настройки сайта — здесь.
 window.CONFIG = {
-  // Интервал смены цитаты и фотографии, в секундах
-  intervalSeconds: 15,
+  // Интервал смены цитаты, в секундах
+  quoteIntervalSeconds: 15,
+
+  // Интервал смены фотографии, в секундах
+  photoIntervalSeconds: 60,
 
   // Показывать цитаты в случайном порядке (false — по порядку из quotes.js)
   shuffleQuotes: true,
